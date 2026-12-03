@@ -75,6 +75,6 @@ test_cargar_json_que_no_es_un_objeto (test_repositorio_y_consola.PruebasReposito
 test_guardar_y_cargar_conserva_todo (test_repositorio_y_consola.PruebasRepositorio.test_guardar_y_cargar_conserva_todo) ... ok
 
 ----------------------------------------------------------------------
-Ran 75 tests in 2.734s
+Ran 75 tests in 2.863s
 
 OK

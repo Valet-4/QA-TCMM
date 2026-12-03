@@ -130,6 +130,7 @@ class Persona(ABC):
 
     @staticmethod
     def desde_dict(datos: dict[str, Any]) -> "Persona":
+        """Reconstruye un objeto ``Persona`` a partir de ``a_dict``."""
         """Reconstruye el usuario del tipo correcto a partir de ``a_dict``."""
         rol = convertir_enum(Rol, datos.get("tipo", ""), "El rol")
         clase = AnalistaQA if rol is Rol.ANALISTA_QA else Desarrollador
@@ -141,6 +142,7 @@ class AnalistaQA(Persona):
 
     @property
     def rol(self) -> Rol:
+        """Siempre ``Rol.ANALISTA_QA``."""
         return Rol.ANALISTA_QA
 
 
@@ -149,6 +151,7 @@ class Desarrollador(Persona):
 
     @property
     def rol(self) -> Rol:
+        """Siempre ``Rol.DESARROLLADOR``."""
         return Rol.DESARROLLADOR
 
 
@@ -171,6 +174,7 @@ class PasoPrueba:
         return normalizar(resultado_obtenido) == normalizar(self.resultado_esperado)
 
     def a_dict(self) -> dict[str, Any]:
+        """Representación serializable a JSON."""
         return {"accion": self.accion, "resultado_esperado": self.resultado_esperado}
 
 
@@ -251,6 +255,7 @@ class CasoPrueba:
         return copia
 
     def a_dict(self) -> dict[str, Any]:
+        """Representación serializable a JSON."""
         return {
             "id": self.id_caso,
             "titulo": self.titulo,
@@ -265,6 +270,7 @@ class CasoPrueba:
 
     @staticmethod
     def desde_dict(datos: dict[str, Any]) -> "CasoPrueba":
+        """Reconstruye un objeto ``CasoPrueba`` a partir de ``a_dict``."""
         return CasoPrueba(
             datos["id"],
             datos["titulo"],
@@ -306,6 +312,7 @@ class Proyecto:
         return round(aprobados * 100 / len(self.casos), 1)
 
     def a_dict(self) -> dict[str, Any]:
+        """Representación serializable a JSON."""
         return {
             "id": self.id_proyecto,
             "nombre": self.nombre,
@@ -315,6 +322,7 @@ class Proyecto:
 
     @staticmethod
     def desde_dict(datos: dict[str, Any]) -> "Proyecto":
+        """Reconstruye un objeto ``Proyecto`` a partir de ``a_dict``."""
         proyecto = Proyecto(datos["id"], datos["nombre"], datos.get("descripcion", ""))
         for caso in datos.get("casos", []):
             proyecto.agregar_caso(CasoPrueba.desde_dict(caso))
@@ -373,6 +381,7 @@ class EjecucionPrueba:
         return None
 
     def a_dict(self) -> dict[str, Any]:
+        """Representación serializable a JSON."""
         return {
             "id": self.id_ejecucion,
             "caso": self.id_caso,
@@ -386,6 +395,7 @@ class EjecucionPrueba:
 
     @staticmethod
     def desde_dict(datos: dict[str, Any]) -> "EjecucionPrueba":
+        """Reconstruye un objeto ``EjecucionPrueba`` a partir de ``a_dict``."""
         return EjecucionPrueba(
             datos["id"],
             datos["caso"],
@@ -446,6 +456,7 @@ class Defecto:
         self.id_desarrollador = desarrollador.id_persona
 
     def a_dict(self) -> dict[str, Any]:
+        """Representación serializable a JSON."""
         return {
             "id": self.id_defecto,
             "ejecucion": self.id_ejecucion,
@@ -459,6 +470,7 @@ class Defecto:
 
     @staticmethod
     def desde_dict(datos: dict[str, Any]) -> "Defecto":
+        """Reconstruye un objeto ``Defecto`` a partir de ``a_dict``."""
         return Defecto(
             datos["id"],
             datos["ejecucion"],
@@ -482,6 +494,7 @@ class Notificacion:
     leida: bool = False
 
     def a_dict(self) -> dict[str, Any]:
+        """Representación serializable a JSON."""
         return {
             "id": self.id_notificacion,
             "para": self.id_destinatario,
@@ -492,6 +505,7 @@ class Notificacion:
 
     @staticmethod
     def desde_dict(datos: dict[str, Any]) -> "Notificacion":
+        """Reconstruye un objeto ``Notificacion`` a partir de ``a_dict``."""
         return Notificacion(
             datos["id"], datos["para"], datos["texto"], datos["fecha"], datos["leida"]
         )

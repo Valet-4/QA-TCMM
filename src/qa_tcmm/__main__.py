@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 from .consola import ConsolaQA
@@ -15,6 +16,10 @@ RUTA_DATOS_PREDETERMINADA = Path("datos") / "qatcmm.json"
 
 def main() -> None:
     """Carga (o crea) los datos y abre la consola."""
+    # Evita errores de codificación con los símbolos ✓ y ✗ en consolas de Windows.
+    for flujo in (sys.stdout, sys.stderr):
+        if hasattr(flujo, "reconfigure"):
+            flujo.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(prog="qa_tcmm", description="QA-TCMM: gestión de casos de prueba")
     parser.add_argument("--datos", default=str(RUTA_DATOS_PREDETERMINADA), help="archivo JSON de datos")
     parser.add_argument("--restablecer", action="store_true", help="vuelve a los datos de ejemplo")
