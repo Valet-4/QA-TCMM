@@ -74,4 +74,4 @@ def convertir_enum(tipo_enum: type, valor: "str | Enum", nombre_campo: str) -> E
         if texto in (miembro.value.lower(), miembro.name.lower()):
             return miembro
     permitidos = ", ".join(m.value for m in tipo_enum)
-    raise ValidacionError(f"{nombre_campo} inválido: '{valor}'. Valores permitidos: {permitidos}.")
+    raise ValidacionError(f"{nombre_campo}: '{valor}' no es válido. Valores permitidos: {permitidos}.")
