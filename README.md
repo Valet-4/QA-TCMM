@@ -1,49 +1,47 @@
-# QA-TCMM · Plataforma web para la gestión y documentación de casos de prueba
+# QA-TCMM · Plataforma para la gestión y documentación de casos de prueba
 
-Prototipo funcional (alta fidelidad, corte vertical, evolutivo) del proyecto QA-TCMM.
-Corporación Universitaria Iberoamericana · Ingeniería de Software · Gestión de Proyectos de Software.
-Autora: Lizeth Valentina Cuta Hernández (código 100225551).
+Proyecto de **Gestión de Proyectos de Software** — Corporación Universitaria Iberoamericana.
+Autora: Lizeth Valentina Cuta Hernández (código 100225551) · Docente: Ana Mosquera.
 
-## Qué hace
+QA-TCMM reemplaza las hojas de cálculo con las que las PYMEs colombianas gestionan sus pruebas: casos con requisito y
+versiones, ejecución con evidencia, defectos automáticos, notificaciones, trazabilidad y reportes.
 
-- Inicio de sesión con roles (Analista QA y Desarrollador).
-- Proyectos y usuarios.
-- Casos de prueba con pasos, requisito asociado, versionamiento, historial, búsqueda, filtros y duplicado.
-- Ejecución paso a paso con resultado obtenido, evidencia en imagen y observaciones.
-- Defectos creados automáticamente cuando una ejecución falla, con detección de reincidencia.
-- Notificaciones al desarrollador y al analista QA.
-- Panel de calidad, matriz de trazabilidad requisito → casos → defectos.
-- Reportes: descarga de CSV e impresión a PDF.
-- Modo oscuro automático según el sistema.
+## Qué hay en este repositorio
 
-## Cuentas de ejemplo
+| Entregable | Dónde |
+|---|---|
+| **Código fuente POO (Python)** | [`src/qa_tcmm/`](src/qa_tcmm) |
+| **Pruebas unitarias (75)** | [`tests/`](tests) · resultado en [`docs/evidencias/resultado_pruebas.txt`](docs/evidencias/resultado_pruebas.txt) |
+| **Manual técnico** | [`docs/manual_tecnico.md`](docs/manual_tecnico.md) |
+| Historias de usuario y criterios de aceptación | [`docs/historias_usuario.md`](docs/historias_usuario.md) |
+| Evaluación y refinamiento | [`docs/evaluacion_refinamiento.md`](docs/evaluacion_refinamiento.md) |
+| Entregables previos (Actividades 2, ejecución y 4) | [`docs/entregables-previos/`](docs/entregables-previos) |
+| Prototipo web de la Actividad 4 (diseño de interfaz) | [`index.html`](index.html) · [GitHub Pages](https://valet-4.github.io/QA-TCMM/) |
+
+## Ejecutar
+
+Requiere Python 3.10+ y no instala dependencias.
+
+```bash
+# Windows (PowerShell)
+$env:PYTHONPATH="src"; python -m qa_tcmm
+# Linux / macOS
+PYTHONPATH=src python3 -m qa_tcmm
+```
 
 | Rol | Correo | Clave |
 |---|---|---|
-| Analista QA | lizeth@qatcmm.co | qa2026 |
-| Desarrollador | juan@qatcmm.co | dev2026 |
+| Analista QA (crea casos, ejecuta, cierra defectos) | lizeth@qatcmm.co | qa2026 |
+| Desarrollador (consulta y corrige defectos) | juan@qatcmm.co | dev2026 |
 
-## Cómo ejecutarlo
+## Probar
 
-No requiere instalación ni servidor.
+```bash
+python -m unittest discover -s tests -v
+```
 
-1. Abre la página publicada en GitHub Pages (ver el enlace en el PDF de entrega), o
-2. Descarga `index.html` y ábrelo con doble clic en Chrome, Edge o Firefox.
+## Historial
 
-Los datos se guardan en el navegador (almacenamiento local). El botón "Restablecer datos" devuelve el estado inicial.
-
-## Cómo publicarlo en GitHub Pages
-
-1. Crea un repositorio público llamado `qa-tcmm` en GitHub.
-2. Sube `index.html`, `README.md` y la carpeta `docs/` (Add file → Upload files).
-3. Ve a Settings → Pages. En "Build and deployment" elige Source: *Deploy from a branch*, Branch: `main` y carpeta `/ (root)`. Guarda.
-4. Espera uno o dos minutos. La dirección será `https://TU-USUARIO.github.io/qa-tcmm/`.
-5. Ábrela en una ventana de incógnito para confirmar que cualquiera puede verla.
-
-## Alcance de esta versión
-
-Es un prototipo evolutivo: la interfaz y la lógica de estados se reutilizarán en la versión definitiva. Aún no tiene servidor ni base de datos compartida, la autenticación es de demostración y los datos son locales a cada navegador. La siguiente iteración incorpora la API REST y la base de datos relacional definidas en la EDT.
-
-## Capturas
-
-Están en la carpeta `docs/`.
+```bash
+git log --oneline
+```
